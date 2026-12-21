@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f3a5f">
+<meta name="description" content="CSC584 Enterprise Programming exam prep: 60 questions in three levels with English and Sorani Kurdish explanations.">
+<title>CSC584 Exam Prep · Enterprise Programming</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f3a5f'/%3E%3Ctext x='32' y='42' font-family='Arial' font-size='26' font-weight='700' fill='white' text-anchor='middle'%3E584%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#f3f5f8; --card:#fff; --ink:#18212c; --muted:#5b6778; --line:#d7dee8;
+  --brand:#1f3a5f; --brand-2:#2d5b91; --brand-soft:#e7eef7;
+  --ok:#1d7a46; --ok-soft:#e3f4ea; --bad:#b42323; --bad-soft:#fbe7e7;
+  --ku:#1f5134; --ku-soft:#eaf3ec;
+  --code-bg:#0f1720; --code-ink:#e6edf3;
+  --radius:14px; --shadow:0 1px 2px rgba(16,24,40,.06),0 4px 14px rgba(16,24,40,.06);
+  --font:"Segoe UI",system-ui,-apple-system,Roboto,"Noto Sans",Arial,sans-serif;
+  --font-ku:"Segoe UI",Tahoma,"Noto Naskh Arabic","Noto Sans Arabic","Vazirmatn",sans-serif;
+  --mono:ui-monospace,Consolas,"Cascadia Mono","SF Mono",Menlo,"Courier New",monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0e141b; --card:#161e28; --ink:#e4e9f0; --muted:#9aa7b8; --line:#2a3644;
+    --brand:#8db8ea; --brand-2:#a9c9f0; --brand-soft:#1c2a3b;
+    --ok:#5fd08f; --ok-soft:#14301f; --bad:#ff8a8a; --bad-soft:#3a1717;
+    --ku:#8fd6a8; --ku-soft:#15291d;
+    --code-bg:#0a0f15; --shadow:0 1px 2px rgba(0,0,0,.4);
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--font);
+  padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--brand-2);outline-offset:2px}
+
+/* ---------- header ---------- */
+header.top{position:relative;background:var(--brand);color:#fff;
+  padding:calc(10px + env(safe-area-inset-top)) 14px 10px}
+@media (prefers-color-scheme: dark){header.top{background:#132235}}
+.top-row{display:flex;align-items:center;gap:10px;max-width:760px;margin:0 auto}
+.top h1{font-size:17px;line-height:1.2;margin:0;flex:1}
+.top h1 small{display:block;font-weight:400;font-size:12px;opacity:.85}
+.overall{text-align:right;font-size:12px;line-height:1.25;white-space:nowrap}
+.overall b{display:block;font-size:17px}
+
+/* ---------- tabs ---------- */
+nav.tabs{max-width:760px;margin:12px auto 0;padding:0 12px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tab{border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:9px 6px;
+  min-height:56px;cursor:pointer;text-align:center;box-shadow:var(--shadow)}
+.tab .t{display:block;font-weight:700;font-size:14px}
+.tab .s{display:block;font-size:12px;color:var(--muted)}
+.tab[aria-selected="true"]{border-color:var(--brand-2);background:var(--brand-soft)}
+.tab[aria-selected="true"] .t{color:var(--brand)}
+
+main{max-width:760px;margin:0 auto;padding:12px}
+
+/* ---------- stats ---------- */
+.stats{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;background:var(--card);border:1px solid var(--line);
+  border-radius:var(--radius);padding:10px 12px;box-shadow:var(--shadow)}
+.stats .lv{font-weight:700;color:var(--brand)}
+.stats .meter{flex:1 1 140px;height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.stats .meter i{display:block;height:100%;background:var(--ok);width:0;transition:width .25s}
+.stats .nums{font-size:14px;color:var(--muted)}
+.stats .nums b{color:var(--ink)}
+.resets{display:flex;gap:8px;margin-left:auto}
+.btn-ghost{border:1px solid var(--line);background:transparent;border-radius:10px;padding:7px 10px;font-size:13px;cursor:pointer;min-height:38px}
+.btn-ghost:hover{background:var(--brand-soft)}
+.btn-ghost.danger{color:var(--bad)}
+.done-note{flex-basis:100%;font-size:14px;color:var(--ok);font-weight:600}
+
+/* ---------- jump strip ---------- */
+.strip{display:flex;gap:6px;overflow-x:auto;padding:10px 2px 6px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.strip button{flex:0 0 auto;width:40px;height:40px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);
+  font-weight:600;font-size:14px;cursor:pointer}
+.strip button.ok{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.strip button.bad{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.strip button.cur{outline:3px solid var(--brand-2);outline-offset:1px}
+
+/* ---------- question card ---------- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);margin-top:6px;touch-action:pan-y}
+.qmeta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px;font-size:12.5px;color:var(--muted)}
+.badge{display:inline-block;border-radius:99px;padding:2px 9px;font-weight:700;font-size:11.5px;letter-spacing:.02em;background:var(--brand-soft);color:var(--brand)}
+.badge.tf{background:#fff1d6;color:#8a5a00}
+.badge.short{background:#efe6fb;color:#5b2d9c}
+@media (prefers-color-scheme: dark){.badge.tf{background:#3a2c10;color:#f3c66b}.badge.short{background:#2a1f3d;color:#cdb4f5}}
+.qtext{font-size:17.5px;font-weight:600;margin:0 0 12px}
+.qtext code,.opt code,.fb code,.answer code{font-family:var(--mono);font-size:.9em;background:var(--brand-soft);border-radius:5px;padding:1px 5px;direction:ltr;unicode-bidi:isolate;white-space:pre-wrap;overflow-wrap:anywhere}
+
+pre.code{margin:0 0 14px;background:var(--code-bg);color:var(--code-ink);border-radius:10px;padding:12px 14px;overflow-x:auto;
+  font:13.5px/1.55 var(--mono);direction:ltr;text-align:left;tab-size:4}
+pre.code code{font:inherit;background:none;padding:0;white-space:pre}
+.tk-com{color:#8b98a8;font-style:italic}.tk-str{color:#a5d6a7}.tk-kw{color:#7fb8ff;font-weight:600}
+.tk-num{color:#f5b971}.tk-ann{color:#e8a5ff}.tk-jsp{color:#ff9e9e;font-weight:700}.tk-tag{color:#ffd479}
+
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;border:1.5px solid var(--line);background:var(--card);
+  border-radius:12px;padding:12px 14px;min-height:54px;cursor:pointer;font-size:16px;line-height:1.4}
+.opt:hover:not([disabled]){border-color:var(--brand-2);background:var(--brand-soft)}
+.opt .k{flex:0 0 28px;height:28px;border-radius:8px;display:grid;place-items:center;font-weight:700;font-size:14px;background:var(--brand-soft);color:var(--brand)}
+.opt[disabled]{cursor:default}
+.opt.correct{border-color:var(--ok);background:var(--ok-soft)}
+.opt.correct .k{background:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt.wrong .k{background:var(--bad);color:#fff}
+.opt.dim{opacity:.6}
+.tfrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tfrow .opt{justify-content:center;font-weight:700;font-size:17px}
+
+.shortbox label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+.shortbox input{width:100%;font:16px/1.4 var(--mono);padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);
+  background:var(--card);color:var(--ink);direction:ltr;min-height:52px}
+.shortbox input:focus{border-color:var(--brand-2);outline:none}
+.shortbox input.correct{border-color:var(--ok);background:var(--ok-soft)}
+.shortbox input.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.btn-primary{margin-top:10px;width:100%;min-height:50px;border:0;border-radius:12px;background:var(--brand-2);color:#fff;font-weight:700;font-size:16px;cursor:pointer}
+.btn-primary[disabled]{opacity:.5;cursor:default}
+.hint{font-size:12.5px;color:var(--muted);margin-top:6px}
+
+/* ---------- feedback ---------- */
+.fb{margin-top:14px;display:grid;gap:10px}
+.verdict{display:flex;align-items:center;gap:10px;border-radius:12px;padding:10px 12px;font-weight:700}
+.verdict.ok{background:var(--ok-soft);color:var(--ok)}
+.verdict.bad{background:var(--bad-soft);color:var(--bad)}
+.verdict .ic{font-size:20px;line-height:1}
+.answer{border:1px dashed var(--line);border-radius:12px;padding:10px 12px;font-size:15px}
+.answer .lbl{display:block;font-size:12px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.answer pre.code{margin:4px 0 0}
+.exp{border-radius:12px;padding:11px 13px;font-size:15px;line-height:1.6}
+.exp h3{margin:0 0 4px;font-size:12.5px;text-transform:uppercase;letter-spacing:.04em}
+.exp p{margin:0}
+.exp.en{background:var(--brand-soft);border-left:4px solid var(--brand-2)}
+.exp.en h3{color:var(--brand)}
+.exp.ku{background:var(--ku-soft);border-right:4px solid var(--ku);font-family:var(--font-ku);font-size:16px;line-height:1.85;text-align:right}
+.exp.ku h3{color:var(--ku);text-transform:none;letter-spacing:0;font-size:14px}
+
+/* ---------- bottom nav ---------- */
+.navbar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:color-mix(in srgb,var(--card) 92%,transparent);
+  backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
+.navbar .in{max-width:760px;margin:0 auto;display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center}
+.navbtn{min-height:52px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-weight:700;font-size:16px;cursor:pointer}
+.navbtn.next{background:var(--brand-2);border-color:var(--brand-2);color:#fff}
+.navbtn[disabled]{opacity:.4;cursor:default}
+.pos{font-size:14px;color:var(--muted);text-align:center;min-width:64px}
+.kbd-help{text-align:center;font-size:12px;color:var(--muted);margin:14px 0 0}
+@media (hover:none){.kbd-help{display:none}}
+@media (min-width:640px){.top h1{font-size:19px}.qtext{font-size:18.5px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-row">
+    <h1>CSC584 Exam Prep<small>Enterprise Programming · Qaiwan International University</small></h1>
+    <div class="overall" aria-live="polite">Overall<b id="overallScore">0/60</b><span id="overallPct">0%</span></div>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist" aria-label="Levels" id="tabs"></nav>
+
+<main>
+  <section class="stats" aria-live="polite">
+    <span class="lv" id="lvName"></span>
+    <div class="meter" aria-hidden="true"><i id="meter"></i></div>
+    <span class="nums" id="lvNums"></span>
+    <div class="resets">
+      <button class="btn-ghost" id="resetLevel" type="button">Reset level</button>
+      <button class="btn-ghost danger" id="resetAll" type="button">Reset all</button>
+    </div>
+    <span class="done-note" id="doneNote" hidden></span>
+  </section>
+
+  <div class="strip" id="strip" role="navigation" aria-label="Jump to question"></div>
+
+  <article class="card" id="card" aria-live="polite"></article>
+  <p class="kbd-help">Keyboard: ← / → move · A–D or 1–4 pick · T / F for True/False · Enter checks an answer. On a phone, swipe left or right.</p>
+</main>
+
+<div class="navbar">
+  <div class="in">
+    <button class="navbtn" id="prev" type="button">← Previous</button>
+    <span class="pos" id="pos"></span>
+    <button class="navbtn next" id="next" type="button">Next →</button>
+  </div>
+</div>
+
+<script>
+"use strict";
+/* =====================================================================
+   QUESTION BANK
+   Ground truth: CSC584 course slides & cumulative handout, and
+   CSC584_Practice_Test.pdf / CSC584_Practice_Answers.pdf.
+   type: "mcq" (answer = option index) | "tf" (answer = true/false)
+       | "short" (accept = list of accepted answers, display = model answer)
+   Inline code in text is written between backticks.
+   ===================================================================== */
+const LEVELS = [
+{ id: 1, name: "Level 1", title: "Sample Test", desc: "Part I of the practice test", qs: [
+  { type: "mcq", topic: "Static vs dynamic",
+    q: "Which page needs the server to build a response from current data?",
+    options: ["A fixed list of lab rules", "A page showing today's workshop bookings", "A stored campus map image", "A page containing the postal address"],
+    answer: 1,
+    en: "Today's bookings change with the data, so the page is dynamic: server code builds the response from current data. Fixed rules, a stored image and a postal address are static — the server simply sends a saved file.",
+    ku: "تۆمارکردنەکانی وۆرکشۆپی ئەمڕۆ بە پێی داتا دەگۆڕێن، بۆیە پەڕەکە داینامیکە: کۆدی سێرڤەر وەڵامەکە لە داتای ئێستا دروست دەکات. یاسا جێگیرەکان، وێنەی پاشەکەوتکراو و ناونیشانی پۆستە ستاتیکن — سێرڤەر تەنها فایلێکی پاشەکەوتکراو دەنێرێت." },
+  { type: "mcq", topic: "OOP · constructor",
+    q: "In a Ticket constructor, what does `this.price = price;` do?",
+    options: ["Creates another Ticket", "Returns the price to the caller", "Sets the price of every ticket", "Copies the parameter into this ticket's price field"],
+    answer: 3,
+    en: "The left side `this.price` is this object's field; the right side `price` is the value passed into the constructor. It sets only this ticket's field. It does not create an object, and a constructor has no return type.",
+    ku: "لای چەپ `this.price` فیڵدی ئەم ئۆبجێکتەیە؛ لای ڕاست `price` ئەو بەهایەیە کە دراوە بە کۆنستراکتەر. تەنها فیڵدی ئەم بلیتە دادەنێت. ئۆبجێکتی نوێ دروست ناکات، و کۆنستراکتەر هیچ جۆری گەڕاندنەوەی نییە." },
+  { type: "mcq", topic: "OOP · method call",
+    q: "A Ticket object named `ticket` has a public method called `printDetails()`. Which statement calls that method on this object?",
+    options: ["`ticket.printDetails();`", "`Ticket(ticket.printDetails);`", "`printDetails.Ticket();`", "`new printDetails(ticket);`"],
+    answer: 0,
+    en: "The dot calls a method on one object: `object.method();` — just like `student1.displayInfo();` in the course. `new` creates objects, and the other forms are not valid method calls.",
+    ku: "خاڵ میتۆد لەسەر یەک ئۆبجێکت بانگ دەکات: `object.method();` — وەک `student1.displayInfo();` لە وانەکەدا. `new` ئۆبجێکت دروست دەکات، و شێوەکانی تر بانگکردنی دروستی میتۆد نین." },
+  { type: "mcq", topic: "GET · query string",
+    q: "A search form uses GET. For the URL `/events/find?title=Java`, which part is the query string?",
+    options: ["`/events`", "`/find`", "`title=Java`", "`/events/find`"],
+    answer: 2,
+    en: "`?` starts the query string, `=` connects a name to its value and `&` separates pairs. Everything after `?` — `title=Java` — is the query string. `/events/find` is the path.",
+    ku: "`?` بەشی پرسیار دەست پێدەکات، `=` ناو بە بەهاکەیەوە دەبەستێتەوە و `&` جووتەکان جیادەکاتەوە. هەموو ئەوەی دوای `?` دێت — `title=Java` — بەشی پرسیارە. `/events/find` ڕێڕەوەکەیە." },
+  { type: "mcq", topic: "Servlet lifecycle",
+    q: "A single servlet instance receives five requests. Which lifecycle method handles each one before dispatch to the HTTP-specific handler?",
+    options: ["`init()`", "`service()`", "`destroy()`", "`main()`"],
+    answer: 1,
+    en: "`init()` runs once when the instance enters service. `service()` runs for EACH request and sends GET to `doGet()` and POST to `doPost()`. `destroy()` runs when the instance leaves service. Five requests → five `service()` calls, still one `init()`. Servlets have no `main()`.",
+    ku: "`init()` تەنها یەکجار کاردەکات کاتێک نموونەکە دەچێتە خزمەتەوە. `service()` بۆ هەر داواکارییەک کاردەکات و `GET` دەنێرێت بۆ `doGet()` و `POST` بۆ `doPost()`. `destroy()` کاتێک کاردەکات کە نموونەکە لە خزمەت دەردەچێت. پێنج داواکاری ← پێنج جار `service()`، بەڵام هێشتا یەکجار `init()`. سێرڤلێت `main()`ی نییە." },
+  { type: "mcq", topic: "doPost · UTF-8",
+    q: "A POST handler calls `request.setCharacterEncoding(\"UTF-8\")`. When should it do this to read submitted names correctly?",
+    options: ["After printing the response", "After reading every parameter", "Inside `destroy()`", "Before the first call to `getParameter()`"],
+    answer: 3,
+    en: "Set the request encoding before reading the POST body — that is, before the first `getParameter()` call. Put it on the first line of `doPost()`.",
+    ku: "پێویستە کۆدکردنی داواکاری پێش خوێندنەوەی جەستەی `POST` دابنرێت — واتە پێش یەکەم بانگکردنی `getParameter()`. لە یەکەم دێڕی `doPost()`دا دایبنێ." },
+  { type: "mcq", topic: "SQL · keys",
+    q: "The bookings table stores a `workshop_id` that refers to `workshops.id`. What is `workshop_id` in this relationship?",
+    options: ["A foreign key", "A row count", "A table alias", "A driver name"],
+    answer: 0,
+    en: "A foreign key refers to a key in another table and connects the tables — like `enrollments.student_id` → `students.id` in the course. Here `bookings.workshop_id` → `workshops.id`.",
+    ku: "کلیلی بیانی ئاماژە بە کلیلێک لە خشتەیەکی تر دەکات و خشتەکان پێکەوە دەبەستێتەوە — وەک `enrollments.student_id` ← `students.id` لە وانەکەدا. لێرەدا `bookings.workshop_id` ← `workshops.id`." },
+  { type: "mcq", topic: "JDBC objects",
+    q: "A query returns a list of workshops. Which JDBC object represents the rows that Java can read?",
+    options: ["`Connection`", "`Driver`", "`ResultSet`", "`PreparedStatement`"],
+    answer: 2,
+    en: "For a SELECT, `executeQuery()` returns a `ResultSet`; each successful `next()` moves to a row Java can read. `Connection` is the open link, `Driver` translates JDBC for MySQL, and `PreparedStatement` holds the SQL and bound values.",
+    ku: "بۆ `SELECT`، `executeQuery()` ئۆبجێکتی `ResultSet` دەگەڕێنێتەوە؛ هەر `next()`ێکی سەرکەوتوو دەچێتە سەر ڕیزێک کە جاڤا دەتوانێت بیخوێنێتەوە. `Connection` بەستەری کراوەیە، `Driver` کردارەکانی `JDBC` بۆ `MySQL` وەردەگێڕێت، و `PreparedStatement` فەرمانی `SQL` و بەها بەستراوەکان هەڵدەگرێت." },
+  { type: "mcq", topic: "JSP tags",
+    q: "A JSP author is writing a helper method for calculating a fee. Which JSP block can hold the method definition?",
+    options: ["`<%= ... %>`", "`<%-- ... --%>`", "`<!-- ... -->`", "`<%! ... %>`"],
+    answer: 3,
+    en: "`<%! ... %>` is a declaration: it defines a method or field. `<%= %>` only displays an expression, while `<%-- --%>` and `<!-- -->` are comments.",
+    ku: "`<%! ... %>` ڕاگەیاندنە: میتۆد یان فیڵد پێناسە دەکات. `<%= %>` تەنها دەربڕینێک پیشان دەدات، بەڵام `<%-- --%>` و `<!-- -->` تێبینین." },
+  { type: "mcq", topic: "Session tracking",
+    q: "A site sends `theme=dark` to a browser. The browser stores the pair and sends it on later requests to the site. What is the site using?",
+    options: ["A hidden input", "A cookie", "A servlet field", "A URL parameter"],
+    answer: 1,
+    en: "A cookie is a small `name=value` pair stored in the browser and sent back automatically with later matching requests — ideal for a preference such as a theme. A hidden input travels only with its form, and a URL parameter sits in the address.",
+    ku: "کووکی جووتێکی بچووکی `name=value`ە کە لە وێبگەڕدا هەڵدەگیرێت و خۆکارانە لەگەڵ داواکارییە گونجاوەکانی داهاتوو دەنێردرێتەوە — گونجاوە بۆ هەڵبژاردەیەکی وەک ڕووکار. خانەی شاراوە تەنها لەگەڵ فۆرمەکەی خۆی دەڕوات، و پارامیتەری ناونیشان لە ناو ناونیشاندایە." }
+]},
+
+{ id: 2, name: "Level 2", title: "Practice Expansion", desc: "20 new exam-style questions", qs: [
+  { type: "mcq", topic: "HTML forms · id/name/value",
+    q: "What does the server receive when this input is submitted?",
+    code: `<input id="person" name="fullName" value="Aso">`, lang: "html",
+    options: ["`person=Aso`", "`fullName=Aso`", "`Aso=fullName`", "`value=Aso`"],
+    answer: 1,
+    en: "The server receives `name=value` pairs. `name` is the key sent to the server; `id` only connects a label or script to the element.",
+    ku: "سێرڤەر جووتی `name=value` وەردەگرێت. `name` ئەو کلیلەیە کە دەنێردرێت بۆ سێرڤەر؛ `id` تەنها لەیبڵ یان سکریپت بە توخمەکەوە دەبەستێتەوە." },
+  { type: "mcq", topic: "URL anatomy",
+    q: "In `http://localhost:8080/studentapp/index.html`, what is `/studentapp`?",
+    options: ["The port Tomcat listens on", "The scheme (protocol)", "The context path that identifies the deployed application", "The requested resource file"],
+    answer: 2,
+    en: "`http` is the scheme, `localhost` the host, `8080` the Tomcat port, `/studentapp` the context path of the deployed application, and `/index.html` the requested resource.",
+    ku: "`http` پرۆتۆکۆڵەکەیە، `localhost` ناوی ئامێری سێرڤەرەکەیە، `8080` دەروازەی تۆمکاتە، `/studentapp` ڕێڕەوی ئەپی دامەزراوە، و `/index.html` ئەو سەرچاوەیەیە کە داواکراوە." },
+  { type: "mcq", topic: "GET vs POST",
+    q: "Where does a POST form normally send its values?",
+    options: ["In the URL query string", "In the request body", "In a cookie", "In the `Host` header"],
+    answer: 1,
+    en: "POST moves form values out of the URL into the request body, with `Content-Type: application/x-www-form-urlencoded`. GET puts them in the query string.",
+    ku: "`POST` بەهاکانی فۆرم لە ناونیشانەوە دەگوازێتەوە بۆ جەستەی داواکاری، لەگەڵ `Content-Type: application/x-www-form-urlencoded`. `GET` دەیانخاتە بەشی پرسیاری ناونیشانەوە." },
+  { type: "tf", topic: "GET vs POST · security",
+    q: "Using POST encrypts the password that a login form submits.",
+    answer: false,
+    en: "False. POST alone provides no encryption — the body is still visible in the browser's developer tools. Use HTTPS for real credentials. A password input only masks the characters on screen.",
+    ku: "هەڵەیە. `POST` بە تەنها هیچ شفرەکردنێک ناکات — جەستەکە هێشتا لە ئامرازەکانی گەشەپێدەری وێبگەڕدا دیارە. بۆ زانیاری چوونەژوورەوەی ڕاستەقینە `HTTPS` بەکاربهێنە. خانەی وشەی نهێنی تەنها پیتەکان لەسەر شاشە دەشارێتەوە." },
+  { type: "mcq", topic: "Servlet lifecycle",
+    q: "Two students each submit the form once to the same servlet instance. How many times does Tomcat call `init()`?",
+    options: ["Once", "Twice", "Once per request, plus one", "Never"],
+    answer: 0,
+    en: "`init()` runs once when the instance enters service. The two requests cause two `service()` calls, but the same instance needs only one `init()`.",
+    ku: "`init()` تەنها یەکجار کاردەکات کاتێک نموونەکە دەچێتە خزمەتەوە. دوو داواکارییەکە دوو جار `service()` بانگ دەکەن، بەڵام هەمان نموونە تەنها یەک `init()`ی پێویستە." },
+  { type: "mcq", topic: "Servlet · request",
+    q: "What does `request.getParameter(\"age\")` return when the form sends `age=20`?",
+    options: ["The `int` 20", "The `String` \"20\" (or `null` if the key is missing)", "An `Integer` object", "A `boolean`"],
+    answer: 1,
+    en: "`getParameter()` always returns a `String` or `null`. Even a `type=\"number\"` input arrives as text; `Integer.parseInt()` turns it into an int.",
+    ku: "`getParameter()` هەمیشە `String` یان `null` دەگەڕێنێتەوە. تەنانەت خانەی `type=\"number\"` وەک دەق دەگات؛ `Integer.parseInt()` دەیگۆڕێت بۆ ژمارەی تەواو." },
+  { type: "mcq", topic: "Servlet · exact key",
+    q: "The servlet below receives the request `hello?name=Lara`. What does the browser display?",
+    code: `String name = request.getParameter("fullName");
+if (name == null || name.isBlank()) {
+    name = "friend";
+}
+response.getWriter().println("Hello, " + name + "!");`, lang: "java",
+    options: ["`Hello, Lara!`", "`Hello, friend!`", "A 404 error", "A 405 error"],
+    answer: 1,
+    en: "`getParameter` looks for the exact key `fullName`. The request only has `name`, so Java receives `null` and the default `friend` is used. Fix the request with `hello?fullName=Lara`.",
+    ku: "`getParameter` بە دوای هەمان کلیلی `fullName`دا دەگەڕێت. داواکارییەکە تەنها `name`ی تێدایە، بۆیە جاڤا `null` وەردەگرێت و بەهای بنەڕەتی `friend` بەکاردێت. داواکارییەکە بە `hello?fullName=Lara` چاک بکە." },
+  { type: "mcq", topic: "Servlet · response",
+    q: "Which call must come before `response.getWriter()` so the browser interprets the text correctly?",
+    options: ["`request.setCharacterEncoding(\"UTF-8\")`", "`response.setContentType(\"text/plain;charset=UTF-8\")`", "`response.sendError(400)`", "`request.getSession()`"],
+    answer: 1,
+    en: "Set the content type before obtaining the writer. `setCharacterEncoding` is about reading the request, not writing the response.",
+    ku: "پێش وەرگرتنی نووسەر جۆری ناوەڕۆک دابنێ. `setCharacterEncoding` پەیوەندی بە خوێندنەوەی داواکارییەوە هەیە، نەک نووسینی وەڵام." },
+  { type: "tf", topic: "Servlet mapping",
+    q: "A servlet's class name must match its URL mapping (for example, `HelloServlet` must be mapped to `/HelloServlet`).",
+    answer: false,
+    en: "False. `@WebServlet(\"/hello\")` decides the route; the class name and the URL do not have to match.",
+    ku: "هەڵەیە. `@WebServlet(\"/hello\")` ڕێڕەوەکە دیاری دەکات؛ پێویست ناکات ناوی کلاس و ناونیشان وەک یەک بن." },
+  { type: "mcq", topic: "SQL constraints",
+    q: "You run the same `INSERT` (same email) twice on the `students` table. Which rule rejects the second row?",
+    options: ["`PRIMARY KEY`", "`NOT NULL`", "`UNIQUE` on email", "`CHECK (age BETWEEN 1 AND 120)`"],
+    answer: 2,
+    en: "`UNIQUE` prevents duplicate email addresses. The second row would get a different `AUTO_INCREMENT` id, but it is still rejected because the email repeats.",
+    ku: "`UNIQUE` ڕێگە لە ئیمەیڵی دووبارە دەگرێت. ڕیزی دووەم `id`ێکی جیاوازی `AUTO_INCREMENT` وەردەگرێت، بەڵام هێشتا ڕەتدەکرێتەوە چونکە ئیمەیڵەکە دووبارەیە." },
+  { type: "mcq", topic: "JDBC · placeholders",
+    q: "In a `PreparedStatement`, what is the index of the first `?` placeholder?",
+    options: ["0", "1", "-1", "It depends on the column type"],
+    answer: 1,
+    en: "JDBC positions start at 1, unlike Java arrays, and follow the left-to-right order of the `?` placeholders: `setString(1, …)`, `setString(2, …)`, `setInt(3, …)`.",
+    ku: "شوێنەکانی `JDBC` لە `1`ەوە دەست پێدەکەن، بە پێچەوانەی ڕیزبەندی جاڤا، و بە ڕیزبەندی چەپەوە بۆ ڕاستی `?`ەکان دەڕۆن: `setString(1, …)`، `setString(2, …)`، `setInt(3, …)`." },
+  { type: "tf", topic: "SQL · NOT NULL",
+    q: "An empty string `''` is rejected by a `NOT NULL` column.",
+    answer: false,
+    en: "False. An empty string is different from NULL, so it passes `NOT NULL`. That is why the Java name check still matters.",
+    ku: "هەڵەیە. دەقی بەتاڵ جیاوازە لە `NULL`، بۆیە لە `NOT NULL` تێدەپەڕێت. هەر بۆیە پشکنینی ناو لە جاڤادا هێشتا گرنگە." },
+  { type: "mcq", topic: "JDBC · execute",
+    q: "What does `ps.executeUpdate()` return after a successful single INSERT?",
+    options: ["A `ResultSet`", "The number of affected rows (1)", "`true`", "The open `Connection`"],
+    answer: 1,
+    en: "`executeUpdate()` returns the number of affected rows — 1 for a single insert. `executeQuery()` is the one that returns a `ResultSet` for SELECT.",
+    ku: "`executeUpdate()` ژمارەی ڕیزە کاریگەرەکان دەگەڕێنێتەوە — `1` بۆ یەک زیادکردن. `executeQuery()` ئەوەیە کە بۆ `SELECT` ئۆبجێکتی `ResultSet` دەگەڕێنێتەوە." },
+  { type: "mcq", topic: "JSP · scriptlet + expression",
+    q: "What does the customer see?",
+    code: `<% int qty = 2; %>
+<p>Total: <%= qty * 500 %> IQD</p>`, lang: "jsp",
+    options: ["`Total: 500 IQD`", "`Total: 1000 IQD`", "`Total: qty * 500 IQD`", "Nothing — scriptlets hide the page"],
+    answer: 1,
+    en: "The scriptlet sets `qty` to 2 and produces no visible text. The expression multiplies 2 × 500 and writes 1000 into the paragraph.",
+    ku: "سکریپتلێتەکە `qty` دەکاتە `2` و هیچ دەقێکی بینراو دروست ناکات. دەربڕینەکە `2 × 500` لێکدەدات و `1000` دەنووسێتە ناو بڕگەکە." },
+  { type: "mcq", topic: "JSP comments",
+    q: "Which comment is still visible in the browser's View Page Source?",
+    options: ["`<%-- note --%>`", "`<!-- note -->`", "`// note` inside a scriptlet", "`/* note */` inside a scriptlet"],
+    answer: 1,
+    en: "An HTML comment `<!-- -->` travels with the response; it is hidden on the page but present in the source. Tomcat removes `<%-- --%>`, and Java comments produce no output.",
+    ku: "تێبینی `HTML`ی `<!-- -->` لەگەڵ وەڵامەکە دەڕوات؛ لەسەر پەڕەکە شاراوەیە بەڵام لە سەرچاوەدا هەیە. تۆمکات `<%-- --%>` لادەبات، و تێبینییەکانی جاڤا هیچ دەرئەنجامێکیان نییە." },
+  { type: "short", topic: "Troubleshooting · 404",
+    q: "Submitting this form returns 404. Keep the servlet mapping. Rewrite the opening form tag so the POST reaches the servlet.",
+    code: `<form action="reserves" method="post">
+    <input id="guest" name="guestName" value="Dara Ali">
+    <button type="submit">Book</button>
+</form>
+
+@WebServlet("/reserve")`, lang: "jsp",
+    placeholder: '<form action="..." method="...">',
+    accept: ['<form action="reserve" method="post">', '<form method="post" action="reserve">'], ci: true,
+    display: '<form action="reserve" method="post">',
+    en: "`action=\"reserve\"` targets `/reserve`, which matches `@WebServlet(\"/reserve\")`. The form is at the application root, so the relative path resolves to the mapped servlet. `reserves` points to a missing endpoint, hence 404.",
+    ku: "`action=\"reserve\"` ئاماژە بە `/reserve` دەکات کە لەگەڵ `@WebServlet(\"/reserve\")` یەکدەگرێتەوە. فۆرمەکە لە ڕەگی ئەپدایە، بۆیە ڕێڕەوە نزیکەکە دەگاتە سێرڤلێتە بەستراوەکە. `reserves` ئاماژە بە شوێنێکی نەبوو دەکات، بۆیە `404` دەردەکەوێت." },
+  { type: "short", topic: "Troubleshooting · null parameter",
+    q: "The request now reaches the servlet, but `guest` is null. Write the corrected Java line.",
+    code: `<input id="guest" name="guestName" value="Dara Ali">
+
+// Inside doPost():
+String guest = request.getParameter("guest");`, lang: "java",
+    placeholder: 'String guest = request.getParameter(...);',
+    accept: ['String guest = request.getParameter("guestName");', 'request.getParameter("guestName")', 'request.getParameter("guestName");', 'guest = request.getParameter("guestName");'],
+    display: 'String guest = request.getParameter("guestName");',
+    en: "The submitted key is the input's `name`, `guestName`. The original code used its `id`, `guest`, which never reaches the server.",
+    ku: "کلیلی نێردراو `name`ی خانەکەیە، واتە `guestName`. کۆدە ڕەسەنەکە `id`ەکەی بەکارهێنابوو، واتە `guest`، کە هەرگیز ناگاتە سێرڤەر." },
+  { type: "tf", topic: "HttpSession",
+    q: "With `HttpSession`, the data is stored on the server and the browser usually holds only a session ID (for example in a `JSESSIONID` cookie).",
+    answer: true,
+    en: "True. The server keeps the session data; the browser carries only the session ID, usually in a cookie such as `JSESSIONID`, and returns it on later requests.",
+    ku: "ڕاستە. سێرڤەر داتای دانیشتن هەڵدەگرێت؛ وێبگەڕ تەنها ناسنامەی دانیشتن هەڵدەگرێت، زۆربەی جار لە کووکییەکی وەک `JSESSIONID`، و لە داواکارییەکانی داهاتوودا دەیگەڕێنێتەوە." },
+  { type: "mcq", topic: "Session tracking",
+    q: "A multi-page form must carry a step number from one form to the next form. Which technique fits best?",
+    options: ["A cookie", "A hidden form field", "A static HTML page", "A JSP comment"],
+    answer: 1,
+    en: "A hidden field such as `<input type=\"hidden\" name=\"step\" value=\"2\">` travels when its form is submitted — the course's choice for form → form → form. It is lost if the user follows a separate link.",
+    ku: "خانەی شاراوەی وەک `<input type=\"hidden\" name=\"step\" value=\"2\">` کاتێک فۆرمەکەی دەنێردرێت دەگوازرێتەوە — هەڵبژاردەی وانەکەیە بۆ فۆرم ← فۆرم ← فۆرم. ئەگەر بەکارهێنەر بەستەرێکی جیا بکاتەوە لەدەست دەچێت." },
+  { type: "short", topic: "JSP · scriptlet",
+    q: "Write a complete JSP scriptlet that declares an integer named `tickets` and initialises it to 3.",
+    placeholder: "<% ... %>",
+    accept: ['<% int tickets = 3; %>'],
+    display: '<% int tickets = 3; %>',
+    en: "A scriptlet `<% ... %>` runs Java statements, and each statement ends with a semicolon. It produces no visible output by itself.",
+    ku: "سکریپتلێتی `<% ... %>` فەرمانەکانی جاڤا جێبەجێ دەکات، و هەر فەرمانێک بە `;` کۆتایی دێت. بە تەنها هیچ دەرئەنجامێکی بینراوی نییە." }
+]},
+
+{ id: 3, name: "Level 3", title: "Exam Mastery", desc: "30 mixed exam-level questions", qs: [
+  { type: "short", topic: "Troubleshooting · 404",
+    q: "The form is at the application root. What HTTP status does the browser receive first when the user submits it?",
+    code: `<form action="save" method="get">
+    <input id="studentName" name="fullName">
+    <button type="submit">Save</button>
+</form>
+
+@WebServlet("/profile")   // only doPost() is implemented`, lang: "jsp",
+    placeholder: "e.g. 200", accept: ["404"],
+    display: "404",
+    en: "`action=\"save\"` points to a missing endpoint, so Tomcat finds no mapping: 404. Compare the address, application path and servlet mapping.",
+    ku: "`action=\"save\"` ئاماژە بە شوێنێکی نەبوو دەکات، بۆیە تۆمکات هیچ بەستنەوەیەک نادۆزێتەوە: `404`. ناونیشان، ڕێڕەوی ئەپ و بەستنەوەی سێرڤلێت بەراورد بکە." },
+  { type: "short", topic: "Troubleshooting · 405",
+    q: "Same form: you fix the action to `action=\"profile\"` but keep `method=\"get\"`. The servlet still only implements `doPost()`. Which status now?",
+    placeholder: "e.g. 200", accept: ["405"],
+    display: "405",
+    en: "The request reaches `/profile`, but the GET has no `doGet()` to handle it: 405 Method Not Allowed. Fix it with `method=\"post\"`.",
+    ku: "داواکارییەکە دەگاتە `/profile`، بەڵام `GET` هیچ `doGet()`ێکی نییە مامەڵەی لەگەڵ بکات: `405`. بە `method=\"post\"` چاکی بکە." },
+  { type: "short", topic: "Troubleshooting · null",
+    q: "After fixing the method, the name is still null. Write the corrected Java line inside `doPost()` (the input is `id=\"studentName\" name=\"fullName\"`).",
+    code: `String name = request.getParameter("studentName");`, lang: "java",
+    placeholder: 'String name = request.getParameter(...);',
+    accept: ['String name = request.getParameter("fullName");', 'request.getParameter("fullName")', 'request.getParameter("fullName");', 'name = request.getParameter("fullName");'],
+    display: 'String name = request.getParameter("fullName");',
+    en: "`getParameter` needs the input's `name` (`fullName`), not its `id` (`studentName`). The id only connects the label to the box.",
+    ku: "`getParameter` پێویستی بە `name`ی خانەکەیە (`fullName`)، نەک `id`ەکەی (`studentName`). `id` تەنها لەیبڵ بە خانەکەوە دەبەستێتەوە." },
+  { type: "mcq", topic: "Validation order",
+    q: "The servlet checks name → converts age → checks range. A request has name = spaces only, age = `twenty`. Which check fails first?",
+    options: ["The required-name check", "The integer conversion", "The range check", "None — it succeeds"],
+    answer: 0,
+    en: "The name check runs first, so a blank name stops the method with 400 before the age is even parsed. Stop after the first failed check.",
+    ku: "پشکنینی ناو یەکەمجار کاردەکات، بۆیە ناوی بەتاڵ پێش گۆڕینی تەمەن میتۆدەکە بە `400` ڕادەگرێت. دوای یەکەم پشکنینی شکستخواردوو بوەستە." },
+  { type: "mcq", topic: "Validation · parse",
+    q: "Name = `Lara`, age text = `20.5`. What happens?",
+    options: ["Accepted (200)", "`NumberFormatException` → 400 \"Enter a whole-number age.\"", "Range check fails", "404"],
+    answer: 1,
+    en: "`Integer.parseInt(\"20.5\")` cannot parse a decimal as an int, so the `catch (NumberFormatException ex)` block sends 400 and returns.",
+    ku: "`Integer.parseInt(\"20.5\")` ناتوانێت ژمارەی دەیی بگۆڕێت بۆ ژمارەی تەواو، بۆیە بەشی `catch (NumberFormatException ex)` هەڵەی `400` دەنێرێت و دەگەڕێتەوە." },
+  { type: "mcq", topic: "Validation · range",
+    q: "Name = `Lara`, age text = `-5`. Which check fails?",
+    options: ["Name check", "Integer conversion", "Range check (1 to 120)", "No check fails"],
+    answer: 2,
+    en: "\"-5\" converts to an int, so conversion succeeds. Converting successfully does not prove the age is valid: the range check `age < 1 || age > 120` rejects it with 400.",
+    ku: "`\"-5\"` دەگۆڕدرێت بۆ ژمارەی تەواو، بۆیە گۆڕین سەردەکەوێت. سەرکەوتنی گۆڕین ئەوە ناسەلمێنێت کە تەمەنەکە دروستە: پشکنینی مەودای `age < 1 || age > 120` بە `400` ڕەتی دەکاتەوە." },
+  { type: "tf", topic: "Validation · boundary",
+    q: "With `if (age < 1 || age > 120) { sendError(400, …); return; }`, an age of 120 is accepted.",
+    answer: true,
+    en: "True. 120 is not greater than 120, so the upper boundary is allowed (200). Both endpoints, 1 and 120, pass; 0 and 121 fail.",
+    ku: "ڕاستە. `120` لە `120` گەورەتر نییە، بۆیە سنووری سەرەوە ڕێگەپێدراوە (`200`). هەردوو سنوورەکە، `1` و `120`، تێدەپەڕن؛ `0` و `121` شکست دەهێنن." },
+  { type: "short", topic: "Validation · stop",
+    q: "Which statement must follow `response.sendError(400, \"…\");` so the success output never runs afterwards?",
+    placeholder: "Java statement", accept: ["return;", "return"],
+    display: "return;",
+    en: "`sendError()` writes the error; `return;` ends the method immediately, so an error cannot be followed by the success output. A missing return causes \"unexpected success after an error\".",
+    ku: "`sendError()` هەڵەکە دەنووسێت؛ `return;` یەکسەر میتۆدەکە کۆتایی پێدێنێت، بۆیە دوای هەڵە دەرئەنجامی سەرکەوتن نایەت. نەبوونی `return` دەبێتە هۆی سەرکەوتنێکی چاوەڕواننەکراو دوای هەڵە." },
+  { type: "mcq", topic: "Java · short-circuit",
+    q: "Why is the test written as `name == null || name.isBlank()` and not the other way round?",
+    options: ["`||` stops at the first true test, so `isBlank()` is never called on `null`", "`isBlank()` is faster than `== null`", "Java evaluates `||` from right to left", "It makes no difference"],
+    answer: 0,
+    en: "`||` means \"or\" and stops when the first test is true. Checking `null` first avoids calling a method on a null value.",
+    ku: "`||` واتە \"یان\" و کاتێک تاقیکردنەوەی یەکەم ڕاست بێت دەوەستێت. پشکنینی `null` لە پێشدا ڕێگە دەگرێت لە بانگکردنی میتۆد لەسەر بەهایەکی `null`." },
+  { type: "mcq", topic: "Validation · practice test",
+    q: "The booking servlet checks the name, converts the seat count, then requires 1–6 seats. Guest = `Mira`, seats = `three`. First failing check?",
+    options: ["Required name is blank", "`\"three\"` cannot be converted to an integer", "Seat count out of range", "No check fails"],
+    answer: 1,
+    en: "The name passes. `Integer.parseInt(\"three\")` throws `NumberFormatException`, so the conversion check fails with 400. (Dara with 7 would fail the range; a blank name fails the name check.)",
+    ku: "ناوەکە تێدەپەڕێت. `Integer.parseInt(\"three\")` هەڵەی `NumberFormatException` فڕێدەدات، بۆیە پشکنینی گۆڕین بە `400` شکست دەهێنێت. (ئەگەر ناو `Dara` و ژمارە `7` بێت مەودا شکست دەهێنێت؛ ناوی بەتاڵیش پشکنینی ناو.)" },
+  { type: "mcq", topic: "javax vs jakarta",
+    q: "A project on Tomcat 10.1 contains `import javax.servlet.http.HttpServlet;`. What happens?",
+    options: ["It compiles and runs normally", "It fails to compile: Tomcat 10.1 needs `jakarta.servlet.*` imports", "It compiles but every request returns 405", "Tomcat converts it to jakarta automatically"],
+    answer: 1,
+    en: "Tomcat 10.1 requires Jakarta imports (`jakarta.servlet.*`). Legacy Java EE projects using `javax.servlet.*` fail to compile without modification. The Week 04 slides show `javax` only because they were written for Tomcat 9.",
+    ku: "تۆمکاتی `10.1` پێویستی بە هاوردەی `jakarta.servlet.*` هەیە. پرۆژە کۆنەکانی `javax.servlet.*` بەبێ گۆڕانکاری وەرناگێڕدرێن. سلایدەکانی هەفتەی 4 تەنها لەبەر ئەوەی بۆ تۆمکاتی 9 نووسراون `javax` پیشان دەدەن." },
+  { type: "short", topic: "javax vs jakarta",
+    q: "Complete the import for a Tomcat 10.1 project: `import ______.servlet.annotation.WebServlet;`",
+    placeholder: "package prefix", accept: ["jakarta", "jakarta.servlet.annotation.WebServlet", "import jakarta.servlet.annotation.WebServlet;"], ci: true,
+    display: "jakarta",
+    en: "With Tomcat 10.1 and Jakarta EE 10 use `jakarta.servlet.annotation.WebServlet`, `jakarta.servlet.http.*` and `java.io.IOException`.",
+    ku: "لەگەڵ تۆمکاتی `10.1` و `Jakarta EE 10`، هاوردەکانی `jakarta.servlet.annotation.WebServlet` و `jakarta.servlet.http.*` و `java.io.IOException` بەکاربهێنە." },
+  { type: "tf", topic: "doPost · address bar",
+    q: "Typing `/studentapp/profile` in the address bar runs `doPost()` of a servlet that only handles POST.",
+    answer: false,
+    en: "False. The address bar sends GET. A POST-only servlet answers 405; open the form and submit it to reach `doPost()`.",
+    ku: "هەڵەیە. شریتی ناونیشان داواکاری `GET` دەنێرێت. سێرڤلێتێک کە تەنها `POST` وەردەگرێت وەڵامی `405` دەداتەوە؛ فۆرمەکە بکەرەوە و بینێرە بۆ گەیشتن بە `doPost()`." },
+  { type: "mcq", topic: "HttpSession",
+    q: "Which technique should keep a signed-in organiser's account data on the server across pages?",
+    options: ["A cookie holding the account data", "A hidden input on each page", "URL rewriting with `?id=17`", "`HttpSession`"],
+    answer: 3,
+    en: "`HttpSession` is the recommended, standard method: the server creates a session and sends its ID to the browser, and the browser returns that ID on later requests. The data stays on the server.",
+    ku: "`HttpSession` ڕێگای پێشنیارکراو و ستانداردە: سێرڤەر دانیشتنێک دروست دەکات و ناسنامەکەی دەنێرێت بۆ وێبگەڕ، و وێبگەڕ لە داواکارییەکانی داهاتوودا ئەو ناسنامەیە دەگەڕێنێتەوە. داتاکە لەسەر سێرڤەر دەمێنێتەوە." },
+  { type: "mcq", topic: "HttpSession · getSession(false)",
+    q: "What does `request.getSession(false)` do when the browser has no session?",
+    options: ["Creates a new empty session", "Returns `null` without creating a session", "Throws a 400 error", "Redirects to `login.html` automatically"],
+    answer: 1,
+    en: "`getSession(false)` only looks up an existing session; it returns `null` if there is none. `getSession()` / `getSession(true)` would create one. You must redirect to login yourself.",
+    ku: "`getSession(false)` تەنها بە دوای دانیشتنێکی هەبوودا دەگەڕێت؛ ئەگەر نەبێت `null` دەگەڕێنێتەوە. `getSession()` یان `getSession(true)` دانیشتنی نوێ دروست دەکەن. دەبێت خۆت بەکارهێنەر بنێریتەوە بۆ پەڕەی چوونەژوورەوە." },
+  { type: "tf", topic: "Hidden fields",
+    q: "A hidden input on the bookings page is sent to the guest-list page when the organiser clicks an ordinary link.",
+    answer: false,
+    en: "False. A hidden input is sent only when its form is submitted. Following an ordinary link does not send the form, so the guest list does not receive the value.",
+    ku: "هەڵەیە. خانەی شاراوە تەنها کاتێک دەنێردرێت کە فۆرمەکەی بنێردرێت. کردنەوەی بەستەرێکی ئاسایی فۆرمەکە نانێرێت، بۆیە لیستی میوانان بەهاکە وەرناگرێت." },
+  { type: "mcq", topic: "URL rewriting",
+    q: "Which pair lists the two drawbacks of passing the organiser ID by URL rewriting?",
+    options: ["It needs a database and a driver", "It is visible in the address bar, and editing or removing it can break tracking", "It only works with POST and HTTPS", "It is stored on the server and expires"],
+    answer: 1,
+    en: "With URL rewriting the ID appears as a URL parameter. It is visible (privacy risk), and users can edit or remove it, which breaks tracking or gives incorrect results. Treat it as user input.",
+    ku: "لە نووسینەوەی ناونیشاندا ناسنامەکە وەک پارامیتەری ناونیشان دەردەکەوێت. دیارە (مەترسی تایبەتمەندی)، و بەکارهێنەر دەتوانێت دەستکاری بکات یان لای ببات، کە بەدواداچوونەکە تێکدەدات یان ئەنجامی هەڵە دەدات. وەک داتای بەکارهێنەر مامەڵەی لەگەڵ بکە." },
+  { type: "short", topic: "HttpSession · logout",
+    q: "Complete the logout code: which method call ends the session?",
+    code: `HttpSession current = request.getSession(false);
+if (current != null) {
+    ________
+}`, lang: "java",
+    placeholder: "current.…", accept: ["current.invalidate();", "current.invalidate()", "invalidate()", "invalidate();"],
+    display: "current.invalidate();",
+    en: "`invalidate()` ends the session, so the old session can no longer supply the student ID. A session can also expire after inactivity; the MySQL record remains.",
+    ku: "`invalidate()` دانیشتنەکە کۆتایی پێدێنێت، بۆیە دانیشتنی کۆن ناتوانێت ئیتر ناسنامەی خوێندکار بدات. دانیشتن دەتوانێت دوای بێ‌کاری بەسەر بچێت؛ تۆماری `MySQL` دەمێنێتەوە." },
+  { type: "mcq", topic: "Cookies · code",
+    q: "Which line actually sends the cookie to the browser?",
+    code: `Cookie c = new Cookie("name", "value");
+c.setMaxAge(120);   // cookie expires in seconds
+// ???`, lang: "java",
+    options: ["`request.getCookies();`", "`response.addCookie(c);`", "`session.setAttribute(\"c\", c);`", "`c.invalidate();`"],
+    answer: 1,
+    en: "`response.addCookie(c)` adds the cookie to the response. The browser stores it and returns it; the server reads it later with `request.getCookies()`, which returns `Cookie[]`.",
+    ku: "`response.addCookie(c)` کووکییەکە زیاد دەکات بۆ وەڵامەکە. وێبگەڕ هەڵیدەگرێت و دەیگەڕێنێتەوە؛ سێرڤەر دواتر بە `request.getCookies()` دەیخوێنێتەوە، کە `Cookie[]` دەگەڕێنێتەوە." },
+  { type: "tf", topic: "HTTP · stateless",
+    q: "HTTP is stateless: the server handles each request separately and does not remember the user's previous request by itself.",
+    answer: true,
+    en: "True. That is exactly why login tracking (session tracking) is necessary.",
+    ku: "ڕاستە. هەر ئەمەشە هۆی ئەوەی بەدواداچوونی چوونەژوورەوە (بەدواداچوونی دانیشتن) پێویستە." },
+  { type: "short", topic: "SQL completion",
+    q: "Complete the placeholders so one booking is inserted with a placeholder for each supplied value.",
+    code: `String sql = "INSERT INTO bookings " +
+        "(guest_name, workshop_title, seat_count) VALUES (______)";`, lang: "java",
+    placeholder: "placeholders", accept: ["?, ?, ?", "(?, ?, ?)", "?,?,?"],
+    display: "?, ?, ?",
+    en: "One `?` per value keeps the SQL instructions separate from the values. Full answer: `String sql = \"INSERT INTO bookings \" + \"(guest_name, workshop_title, seat_count) VALUES (?, ?, ?)\";`",
+    ku: "بۆ هەر بەهایەک یەک `?` فەرمانی `SQL` لە بەهاکان جیادەکاتەوە. وەڵامی تەواو: `String sql = \"INSERT INTO bookings \" + \"(guest_name, workshop_title, seat_count) VALUES (?, ?, ?)\";`" },
+  { type: "short", topic: "JDBC completion",
+    q: "Fill in [1]: open the connection using the `DBConnection` helper.",
+    code: `try (Connection con = [1];
+     PreparedStatement ps = con.prepareStatement(sql)) {
+    ...
+}`, lang: "java",
+    placeholder: "expression", accept: ["DBConnection.getConnection()", "DBConnection.getConnection();"],
+    display: "DBConnection.getConnection()",
+    en: "`DBConnection.getConnection()` loads the MySQL driver and calls `DriverManager.getConnection(DB_URL, DB_USER, DB_PASSWORD)`. [2] is `con.prepareStatement(sql)`.",
+    ku: "`DBConnection.getConnection()` درایڤەری `MySQL` بار دەکات و `DriverManager.getConnection(DB_URL, DB_USER, DB_PASSWORD)` بانگ دەکات. بۆشایی دووەم `con.prepareStatement(sql)`ە." },
+  { type: "short", topic: "JDBC · bind",
+    q: "Columns are `guest_name, workshop_title, seat_count` in that order. Write the statement that binds `int seats` to its placeholder.",
+    code: `ps.setString(1, guest);
+ps.setString(2, workshop);
+________`, lang: "java",
+    placeholder: "ps.set…", accept: ["ps.setInt(3, seats);", "ps.setInt(3, seats)"],
+    display: "ps.setInt(3, seats);",
+    en: "`seat_count` is the third `?` and an integer, so use `setInt` at position 3. Positions start at 1 and follow the column order.",
+    ku: "`seat_count` سێیەمین `?`ە و ژمارەی تەواوە، بۆیە `setInt` لە شوێنی `3` بەکاربهێنە. شوێنەکان لە `1`ەوە دەست پێدەکەن و بە ڕیزبەندی ستوونەکان دەڕۆن." },
+  { type: "mcq", topic: "JDBC · binding trap",
+    q: "A developer writes `ps.setString(1, email); ps.setString(2, name);` for columns `(full_name, email, age)`. What happens?",
+    options: ["Compilation error", "The insert succeeds but stores the email in `full_name` and the name in `email`", "MySQL rejects it with `CHECK`", "It returns 0 affected rows"],
+    answer: 1,
+    en: "Both values are Strings, so the column types are still satisfied and the insert succeeds — with swapped data. Inspect the `setString(1, …)` and `setString(2, …)` lines.",
+    ku: "هەردوو بەهاکە دەقن، بۆیە جۆری ستوونەکان هێشتا ڕازی دەبن و زیادکردنەکە سەردەکەوێت — بەڵام بە داتای ئاڵوگۆڕکراو. دێڕەکانی `setString(1, …)` و `setString(2, …)` بپشکنە." },
+  { type: "mcq", topic: "JDBC · try-with-resources",
+    q: "Which resources close automatically when this try block ends — even if an error occurs?",
+    code: `try (Connection con = DBConnection.getConnection();
+     PreparedStatement ps = con.prepareStatement(sql)) {
+    int saved = ps.executeUpdate();
+}`, lang: "java",
+    options: ["Only the `ResultSet`", "The `PreparedStatement` (`ps`) and the `Connection` (`con`)", "The `HttpSession`", "Nothing; you must call `close()` yourself"],
+    answer: 1,
+    en: "Try-with-resources closes the statement and the connection automatically. `saved` holds the number of affected rows.",
+    ku: "`try` لەگەڵ سەرچاوەکان، فەرمان و پەیوەندییەکە خۆکارانە دادەخات. `saved` ژمارەی ڕیزە کاریگەرەکان هەڵدەگرێت." },
+  { type: "short", topic: "JSP completion",
+    q: "Each ticket costs 750 IQD. Write the complete JSP expression for [B] that calculates the total from `tickets`.",
+    code: `<% int tickets = 3; %>
+<p>Amount: [B] IQD</p>`, lang: "jsp",
+    placeholder: "<%= ... %>", accept: ["<%= tickets * 750 %>", "<%= 750 * tickets %>"],
+    display: "<%= tickets * 750 %>",
+    en: "An expression `<%= ... %>` writes the value into the page. Write only the expression — no semicolon inside.",
+    ku: "دەربڕینی `<%= ... %>` بەهاکە دەنووسێتە ناو پەڕەکە. تەنها دەربڕینەکە بنووسە — بەبێ `;` لە ناویدا." },
+  { type: "short", topic: "JSP · output",
+    q: "With `tickets = 3` and 750 IQD each, write the full line of text the customer sees.",
+    code: `<p>Amount: <%= tickets * 750 %> IQD</p>`, lang: "jsp",
+    placeholder: "visible text", accept: ["Amount: 2250 IQD"], ci: true,
+    display: "Amount: 2250 IQD",
+    en: "3 × 750 = 2250, and the browser shows the paragraph text: `Amount: 2250 IQD`. For 3750 IQD, change the scriptlet to `<% int tickets = 5; %>`.",
+    ku: "`3 × 750 = 2250`، و وێبگەڕ دەقی بڕگەکە پیشان دەدات: `Amount: 2250 IQD`. بۆ `3750`، سکریپتلێتەکە بکە بە `<% int tickets = 5; %>`." },
+  { type: "mcq", topic: "JSP · syntax trap",
+    q: "What is wrong with `<p>Quantity: <%= qty; %></p>`?",
+    options: ["Nothing", "An expression tag must contain only the expression — remove the semicolon: `<%= qty %>`", "It must use `<%! qty %>`", "Expressions only accept strings"],
+    answer: 1,
+    en: "Inside an expression tag, write only the expression, e.g. `<%= qty %>`. Semicolons belong to Java statements in scriptlets `<% ... %>`.",
+    ku: "لە ناو تاگی دەربڕیندا تەنها دەربڕینەکە بنووسە، وەک `<%= qty %>`. نیشانەی `;` هی فەرمانەکانی جاڤایە لە ناو سکریپتلێتی `<% ... %>`." },
+  { type: "mcq", topic: "Servlet → JSP",
+    q: "A servlet runs `request.setAttribute(\"total\", qty * 500);` and forwards to `receipt.jsp`. How does the JSP read the value?",
+    options: ["`<%= request.getParameter(\"total\") %>`", "`<%= request.getAttribute(\"total\") %>`", "`<%= session.invalidate() %>`", "`<%! total %>`"],
+    answer: 1,
+    en: "The browser only sent the parameter `qty`. Java added an attribute called `total` to the same request, so the JSP must use `getAttribute(\"total\")`. `getParameter(\"total\")` finds nothing.",
+    ku: "وێبگەڕ تەنها پارامیتەری `qty`ی ناردووە. جاڤا تایبەتمەندییەک بە ناوی `total` زیاد کردووە بۆ هەمان داواکاری، بۆیە پەڕەی `JSP` دەبێت `getAttribute(\"total\")` بەکاربهێنێت. `getParameter(\"total\")` هیچ نادۆزێتەوە." },
+  { type: "tf", topic: "JSP comments",
+    q: "Tomcat removes `<%-- Fixed ticket price --%>` before sending the HTML, so the customer cannot find it in View Page Source.",
+    answer: true,
+    en: "True. A JSP comment stays only in the JSP file. The HTML comment `<!-- Booking receipt -->` is the one that appears in View Page Source.",
+    ku: "ڕاستە. تێبینی `JSP` تەنها لە فایلی `JSP`دا دەمێنێتەوە. تێبینی `HTML`ی `<!-- Booking receipt -->` ئەوەیە کە لە سەرچاوەی پەڕەدا دەردەکەوێت." }
+]}
+];
+
+/* =====================================================================
+   STATE & PERSISTENCE
+   ===================================================================== */
+const STORE_KEY = "csc584-exam-prep-v1";
+LEVELS.forEach(L => L.qs.forEach((q, i) => { q.id = `L${L.id}-Q${i + 1}`; }));
+const TOTAL = LEVELS.reduce((n, L) => n + L.qs.length, 0);
+
+function freshState() { return { level: 1, idx: { 1: 0, 2: 0, 3: 0 }, ans: {} }; }
+function load() {
+  try {
+    const s = JSON.parse(localStorage.getItem(STORE_KEY));
+    if (s && s.idx && s.ans && LEVELS.some(L => L.id === s.level)) return s;
+  } catch (e) { /* storage unavailable or corrupt */ }
+  return freshState();
+}
+let state = load();
+function save() { try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {} }
+
+const level = () => LEVELS.find(L => L.id === state.level);
+const curQ = () => level().qs[state.idx[state.level]];
+
+function levelScore(L) {
+  let answered = 0, correct = 0;
+  L.qs.forEach(q => { const a = state.ans[q.id]; if (a) { answered++; if (a.ok) correct++; } });
+  return { answered, correct, total: L.qs.length };
+}
+
+/* =====================================================================
+   FORMATTING HELPERS
+   ===================================================================== */
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+/* `code` spans → <code>; everything else escaped */
+function fmt(text) {
+  return String(text).split("`").map((part, i) => i % 2 ? `<code dir="ltr">${esc(part)}</code>` : esc(part)).join("");
+}
+
+const JAVA_KW = "public|private|protected|class|extends|void|int|new|return|if|else|try|catch|throws|throw|for|static|import|null|true|false|var|this";
+const SQL_KW = "INSERT|INTO|VALUES|SELECT|FROM|WHERE|UPDATE|DELETE|CREATE|TABLE|DATABASE|USE|PRIMARY|KEY|FOREIGN|REFERENCES|NOT|NULL|UNIQUE|CHECK|AUTO_INCREMENT|INT|VARCHAR|BETWEEN|AND|SET";
+const TOKEN_RE = new RegExp([
+  "(?<com><%--[\\s\\S]*?--%>|<!--[\\s\\S]*?-->|\\/\\/[^\\n]*|\\/\\*[\\s\\S]*?\\*\\/)",
+  "(?<jsp><%[=!@]?|%>)",
+  "(?<str>\"(?:[^\"\\\\\\n]|\\\\.)*\"|'(?:[^'\\\\\\n]|\\\\.)*')",
+  "(?<tag><\\/?[a-zA-Z][\\w-]*|\\/?>(?=\\s|$|<|[A-Za-z]))",
+  "(?<ann>@[A-Za-z]+)",
+  `(?<kw>\\b(?:${JAVA_KW}|${SQL_KW}|String|HttpSession|Cookie|Connection|PreparedStatement)\\b)`,
+  "(?<num>\\b\\d+\\b)"
+].join("|"), "g");
+function highlight(code, lang) {
+  let out = "", last = 0, m;
+  TOKEN_RE.lastIndex = 0;
+  while ((m = TOKEN_RE.exec(code))) {
+    const g = m.groups;
+    const kind = g.com ? "com" : g.jsp ? "jsp" : g.str ? "str" : g.tag ? (lang === "java" ? null : "tag")
+               : g.ann ? "ann" : g.kw ? "kw" : g.num ? "num" : null;
+    out += esc(code.slice(last, m.index));
+    out += kind ? `<span class="tk-${kind}">${esc(m[0])}</span>` : esc(m[0]);
+    last = m.index + m[0].length;
+  }
+  return out + esc(code.slice(last));
+}
+const codeBlock = (code, lang) => `<pre class="code" dir="ltr"><code>${highlight(code, lang || "java")}</code></pre>`;
+
+/* short-answer normalisation: quotes unified, whitespace removed, optional case-folding */
+function norm(s, ci) {
+  let t = String(s).replace(/[\u201C\u201D\u201E\u2033]/g, '"').replace(/[\u2018\u2019\u2032]/g, "'").replace(/'/g, '"').replace(/\s+/g, "");
+  return ci ? t.toLowerCase() : t;
+}
+const LETTERS = ["A", "B", "C", "D", "E"];
+function correctText(q) {
+  if (q.type === "mcq") return `${LETTERS[q.answer]}. ${q.options[q.answer]}`;
+  if (q.type === "tf") return q.answer ? "True" : "False";
+  return null;
+}
+
+/* =====================================================================
+   RENDERING
+   ===================================================================== */
+const $ = id => document.getElementById(id);
+
+function renderTabs() {
+  $("tabs").innerHTML = LEVELS.map(L => {
+    const s = levelScore(L);
+    return `<button class="tab" role="tab" type="button" data-level="${L.id}" aria-selected="${L.id === state.level}">
+      <span class="t">${L.name}</span><span class="s">${esc(L.title)} · ${s.correct}/${s.total}</span></button>`;
+  }).join("");
+}
+
+function renderStats() {
+  const L = level(), s = levelScore(L);
+  const pct = s.answered ? Math.round((s.correct / s.answered) * 100) : 0;
+  $("lvName").textContent = `${L.name}: ${L.title}`;
+  $("lvNums").innerHTML = `Score <b>${s.correct}/${s.total}</b> · <b>${pct}%</b> of answered · ${s.answered}/${s.total} done`;
+  $("meter").style.width = `${(s.correct / s.total) * 100}%`;
+  const note = $("doneNote");
+  if (s.answered === s.total) {
+    note.hidden = false;
+    note.textContent = `Level complete: ${s.correct}/${s.total} correct (${Math.round((s.correct / s.total) * 100)}%). Reset the level to try again.`;
+  } else note.hidden = true;
+
+  let oc = 0, oa = 0;
+  LEVELS.forEach(X => { const t = levelScore(X); oc += t.correct; oa += t.answered; });
+  $("overallScore").textContent = `${oc}/${TOTAL}`;
+  $("overallPct").textContent = `${oa ? Math.round((oc / oa) * 100) : 0}% · ${oa}/${TOTAL} done`;
+}
+
+function renderStrip() {
+  const L = level(), cur = state.idx[state.level];
+  $("strip").innerHTML = L.qs.map((q, i) => {
+    const a = state.ans[q.id];
+    const cls = [a ? (a.ok ? "ok" : "bad") : "", i === cur ? "cur" : ""].join(" ").trim();
+    const label = `Question ${i + 1}${a ? (a.ok ? ", correct" : ", wrong") : ", not answered"}`;
+    return `<button type="button" data-jump="${i}" class="${cls}" aria-label="${label}"${i === cur ? ' aria-current="true"' : ""}>${i + 1}</button>`;
+  }).join("");
+  /* centre the current number inside the strip only; never scroll the page itself */
+  const strip = $("strip"), curBtn = strip.querySelector(".cur");
+  if (curBtn) strip.scrollLeft = curBtn.offsetLeft - strip.offsetLeft - (strip.clientWidth - curBtn.offsetWidth) / 2;
+}
+
+function feedbackHTML(q, a) {
+  const verdict = a.ok
+    ? `<div class="verdict ok" role="status"><span class="ic" aria-hidden="true">✔</span>Correct</div>`
+    : `<div class="verdict bad" role="status"><span class="ic" aria-hidden="true">✘</span>Not quite${q.type === "short" ? ` — you wrote <code dir="ltr">${esc(a.v)}</code>` : ""}</div>`;
+  const ans = q.type === "short"
+    ? `<div class="answer"><span class="lbl">Correct answer</span>${codeBlock(q.display, q.lang === "java" || !q.lang ? "java" : "jsp")}</div>`
+    : `<div class="answer"><span class="lbl">Correct answer</span>${fmt(correctText(q))}</div>`;
+  return `<div class="fb">${verdict}${ans}
+    <section class="exp en" dir="ltr" lang="en"><h3>Explanation (English)</h3><p>${fmt(q.en)}</p></section>
+    <div class="exp ku" dir="rtl" lang="ckb"><h3>ڕوونکردنەوە (کوردی)</h3><p>${fmt(q.ku)}</p></div>
+  </div>`;
+}
+
+function renderCard() {
+  const L = level(), i = state.idx[state.level], q = curQ(), a = state.ans[q.id];
+  const typeLbl = { mcq: ["Multiple choice", ""], tf: ["True / False", "tf"], short: ["Short answer", "short"] }[q.type];
+  let html = `<div class="qmeta"><span class="badge ${typeLbl[1]}">${typeLbl[0]}</span><span>${esc(q.topic)}</span>
+    <span style="margin-left:auto">Q${i + 1} of ${L.qs.length}</span></div>
+    <p class="qtext" id="qtext">${fmt(q.q)}</p>`;
+  if (q.code) html += codeBlock(q.code, q.lang);
+
+  if (q.type === "mcq") {
+    html += `<div class="opts" role="group" aria-labelledby="qtext">` + q.options.map((o, k) => {
+      let cls = "";
+      if (a) cls = k === q.answer ? "correct" : (k === a.v ? "wrong" : "dim");
+      return `<button type="button" class="opt ${cls}" data-opt="${k}" ${a ? "disabled" : ""}><span class="k">${LETTERS[k]}</span><span>${fmt(o)}</span></button>`;
+    }).join("") + `</div>`;
+  } else if (q.type === "tf") {
+    html += `<div class="tfrow" role="group" aria-labelledby="qtext">` + [true, false].map(v => {
+      let cls = "";
+      if (a) cls = v === q.answer ? "correct" : (v === a.v ? "wrong" : "dim");
+      return `<button type="button" class="opt ${cls}" data-tf="${v}" ${a ? "disabled" : ""}>${v ? "True" : "False"}</button>`;
+    }).join("") + `</div>`;
+  } else {
+    const cls = a ? (a.ok ? "correct" : "wrong") : "";
+    html += `<div class="shortbox"><label for="shortIn">Your answer</label>
+      <input id="shortIn" class="${cls}" type="text" dir="ltr" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"
+        placeholder="${esc(q.placeholder || "Type your answer")}" value="${a ? esc(a.v) : ""}" ${a ? "readonly" : ""}>
+      ${a ? "" : `<button type="button" class="btn-primary" id="checkBtn" disabled>Check answer</button>
+      <p class="hint">Spacing and quote style (' or ") do not matter.</p>`}</div>`;
+  }
+  if (a) html += feedbackHTML(q, a);
+  $("card").innerHTML = html;
+
+  const inp = $("shortIn"), btn = $("checkBtn");
+  if (inp && btn) {
+    inp.addEventListener("input", () => { btn.disabled = !inp.value.trim(); });
+    btn.addEventListener("click", () => checkShort(inp.value));
+  }
+
+  $("prev").disabled = i === 0;
+  $("next").disabled = i === L.qs.length - 1 && state.level === LEVELS[LEVELS.length - 1].id;
+  $("next").textContent = i === L.qs.length - 1 && state.level !== LEVELS[LEVELS.length - 1].id ? `${LEVELS[state.level].name} →` : "Next →";
+  $("pos").textContent = `${i + 1} / ${L.qs.length}`;
+}
+
+function render() { renderTabs(); renderStats(); renderStrip(); renderCard(); save(); }
+
+/* =====================================================================
+   ACTIONS
+   ===================================================================== */
+function record(value, ok) {
+  const q = curQ();
+  if (state.ans[q.id]) return;
+  state.ans[q.id] = { v: value, ok };
+  render();
+  const fb = document.querySelector(".fb");
+  if (fb) fb.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+function pickOption(k) { const q = curQ(); if (q.type === "mcq" && k < q.options.length) record(k, k === q.answer); }
+function pickTF(v) { const q = curQ(); if (q.type === "tf") record(v, v === q.answer); }
+function checkShort(raw) {
+  const q = curQ();
+  if (q.type !== "short" || !raw.trim()) return;
+  const given = norm(raw, q.ci);
+  record(raw.trim(), q.accept.some(x => norm(x, q.ci) === given));
+}
+function go(delta) {
+  const L = level(), n = L.qs.length, i = state.idx[state.level] + delta;
+  if (i >= 0 && i < n) { state.idx[state.level] = i; }
+  else if (i >= n && state.level < LEVELS[LEVELS.length - 1].id) { state.level += 1; }
+  else return;
+  render();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+document.addEventListener("click", e => {
+  const t = e.target.closest("button");
+  if (!t) return;
+  if (t.dataset.level) { state.level = Number(t.dataset.level); render(); }
+  else if (t.dataset.jump !== undefined) { state.idx[state.level] = Number(t.dataset.jump); render(); }
+  else if (t.dataset.opt !== undefined) pickOption(Number(t.dataset.opt));
+  else if (t.dataset.tf !== undefined) pickTF(t.dataset.tf === "true");
+});
+$("prev").addEventListener("click", () => go(-1));
+$("next").addEventListener("click", () => go(1));
+$("resetLevel").addEventListener("click", () => {
+  const L = level();
+  if (!confirm(`Reset all answers in ${L.name} (${L.title})?`)) return;
+  L.qs.forEach(q => delete state.ans[q.id]);
+  state.idx[L.id] = 0;
+  render();
+});
+$("resetAll").addEventListener("click", () => {
+  if (!confirm("Reset every answer in all three levels?")) return;
+  state = freshState();
+  render();
+});
+
+document.addEventListener("keydown", e => {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  const inField = e.target.matches("input, textarea");
+  if (inField) {
+    if (e.key === "Enter") { e.preventDefault(); checkShort(e.target.value); }
+    return;
+  }
+  const k = e.key.toLowerCase();
+  if (e.key === "ArrowRight") go(1);
+  else if (e.key === "ArrowLeft") go(-1);
+  else if (["a", "b", "c", "d"].includes(k)) pickOption("abcd".indexOf(k));
+  else if (["1", "2", "3", "4"].includes(k)) pickOption(Number(k) - 1);
+  else if (k === "t") pickTF(true);
+  else if (k === "f") pickTF(false);
+  else return;
+  e.preventDefault();
+});
+
+/* swipe left/right on the card (ignores code blocks and the input, which scroll or select) */
+let touch = null;
+$("card").addEventListener("touchstart", e => {
+  if (e.target.closest("pre, input")) { touch = null; return; }
+  const p = e.changedTouches[0]; touch = { x: p.clientX, y: p.clientY };
+}, { passive: true });
+$("card").addEventListener("touchend", e => {
+  if (!touch) return;
+  const p = e.changedTouches[0], dx = p.clientX - touch.x, dy = p.clientY - touch.y;
+  touch = null;
+  if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) go(dx < 0 ? 1 : -1);
+}, { passive: true });
+
+render();
+</script>
+</body>
+</html>
